@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VGC Team Coach</title>
+  <meta name="description" content="An AI coach that helps new players build a legal, meta-aware Pokemon VGC team.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo" aria-hidden="true"></span>
+      <div>
+        <h1>VGC Team Coach</h1>
+        <p id="format-line">Loading format…</p>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <button id="team-toggle" class="ghost" hidden>Team</button>
+      <button id="new-chat" class="ghost">New chat</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <main class="chat">
+      <div id="messages" class="messages" aria-live="polite">
+        <section id="welcome" class="welcome">
+          <h2>Let's build your team</h2>
+          <p>Tell me a Pokémon you love or how you like to play. I'll build a legal team of six for the
+             current format, pick moves and items, and explain how to win with it.</p>
+          <div class="starters" id="starters">
+            <button>I'm brand new. Build me a strong, easy-to-play team.</button>
+            <button>What's the meta right now, and what beats it?</button>
+            <button>Build a team around Mega Charizard Y.</button>
+            <button>I want a Trick Room team. What are my options?</button>
+          </div>
+        </section>
+      </div>
+
+      <form id="composer" class="composer">
+        <textarea id="input" rows="1" placeholder="Ask your coach…" autocomplete="off"></textarea>
+        <button id="send" type="submit" aria-label="Send">Send</button>
+      </form>
+      <p class="fineprint">Usage data from Pikalytics · game data from Pokémon Showdown. AI advice can be
+        wrong; teams shown in the panel have passed a legality check. Not affiliated with Nintendo or
+        The Pokémon Company.</p>
+    </main>
+
+    <aside id="team-panel" class="team-panel" hidden>
+      <div class="team-head">
+        <h2>Your team</h2>
+        <button id="export" class="ghost">Copy export</button>
+      </div>
+      <div id="team" class="team"></div>
+    </aside>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.1.6/purify.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
